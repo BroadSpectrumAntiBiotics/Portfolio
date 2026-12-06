@@ -16,16 +16,21 @@
           <li><a href="index.html" class="active">Home</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="projects.html">Projects</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="timeline.html">Timeline</a></li>
+          <li><a href="now.html">Now</a></li>
           <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
     </div>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero">
       <div class="hero-inner">
-        <img src="sources/your-photo.png" alt="Photo of Arif" class="hero-photo">
+        <img src="your-photo.png" alt="Photo of Arif" class="hero-photo">
         <div class="hero-content">
           <h1>Hello! I'm Arif.</h1>
           <p class="tagline">Indie software developer & student</p>
@@ -36,9 +41,53 @@
           </p>
           <div class="btn-group">
             <a href="about.html" class="btn btn-primary">About Me</a>
-            <a href="projects.html" class="btn btn-secondary">View Projects</a>
-            <a href="blog.html" class="btn btn-secondary">Read Blog</a>
+            <a href="projects.html" class="btn btn-secondary">Projects</a>
+            <a href="now.html" class="btn btn-secondary">What I'm doing now</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick links / feature teaser -->
+    <section class="container">
+      <h2 class="section-title">Explore</h2>
+      <p class="section-intro">A few places to start wandering around the site.</p>
+      <div class="about-grid">
+        <a href="gallery.html" class="about-card" style="text-decoration:none;">
+          <h2>🖼️ Gallery</h2>
+          <p>Photos, screenshots and visual moments collected along the way. Click any card for more.</p>
+        </a>
+        <a href="timeline.html" class="about-card" style="text-decoration:none;">
+          <h2>⏳ Life Timeline</h2>
+          <p>From age 6 until now — the small milestones, hobbies and turning points that shaped me.</p>
+        </a>
+        <a href="now.html" class="about-card" style="text-decoration:none;">
+          <h2>📍 Now</h2>
+          <p>What I’m currently learning, building, reading and listening to this month.</p>
+        </a>
+        <a href="projects.html" class="about-card" style="text-decoration:none;">
+          <h2>🛠️ Projects</h2>
+          <p>Course work and personal experiments — from Hour of Code to robotics and beyond.</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Quotes section -->
+    <section class="quotes-section">
+      <h2 class="section-title">Words I Like</h2>
+      <p class="section-intro">A few quotes that stick with me (placeholders for now).</p>
+      <div class="quotes-grid">
+        <div class="quote-card">
+          <p>“The loud claim fades; the quiet deed remains.”</p>
+          <div class="author">— Tao Te Ching</div>
+        </div>
+        <div class="quote-card">
+          <p>“Simplicity is the ultimate sophistication.”</p>
+          <div class="author">— Leonardo da Vinci</div>
+        </div>
+        <div class="quote-card">
+          <p>“Done is better than perfect… but perfect is still worth aiming for.”</p>
+          <div class="author">— Placeholder quote</div>
         </div>
       </div>
     </section>
@@ -49,13 +98,15 @@
       <p class="footer-text">&copy; 2026 Arif. All rights reserved.</p>
       <div class="social-links">
         <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
-          <img src="sources/github-logo.png" alt="GitHub" class="social-icon">
+          <img src="github-logo.png" alt="GitHub" class="social-icon">
         </a>
         <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
-          <img src="sources/linkedin-logo.png" alt="LinkedIn" class="social-icon">
+          <img src="linkedin-logo.png" alt="LinkedIn" class="social-icon">
         </a>
       </div>
     </div>
   </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>
