@@ -483,7 +483,7 @@ main > .page-banner ~ .container > .section-intro:first-child {
   column-gap: 1rem;
 }
 @media (min-width: 560px) { .gallery-grid { column-count: 2; } }
-@media (min-width: 860px) { .gallery-grid { column-count: 3; } }
+@media (min-width: 860px) { .gallery-grid { column-count: 4; } }
 .gallery-item {
   break-inside: avoid;
   margin-bottom: 1rem;
@@ -491,7 +491,7 @@ main > .page-banner ~ .container > .section-intro:first-child {
   overflow: hidden;
   position: relative;
   cursor: pointer;
-  border: 1px solid var(--border);
+  border: 3px solid var(--border);
   box-shadow: var(--shadow);
   transition: transform var(--transition);
   background: var(--bg-elevated);
@@ -508,7 +508,7 @@ main > .page-banner ~ .container > .section-intro:first-child {
   opacity: 0;
   transition: opacity 0.25s;
 }
-.gallery-item:hover .caption { opacity: 1; }
+.gallery-item:hover .caption { opacity: 0.85; }
 
 .lightbox {
   display: none;
