@@ -7,11 +7,11 @@
   <link rel="stylesheet" href="styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="page-now">
   <header>
     <div class="nav-container">
       <a href="index.html" class="logo">Arif</a>
-      <nav>
+      <nav id="site-nav">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -19,81 +19,93 @@
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="timeline.html">Timeline</a></li>
           <li><a href="now.html" class="active">Now</a></li>
+          <li><a href="resume.html">Resume</a></li>
           <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <div class="nav-actions">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <div class="container">
-      <h1 class="section-title">What I’m Doing Now</h1>
-      <p class="section-intro">
-        A living snapshot of current focus areas. Everything here is placeholder text —
-        update it whenever your real “now” changes.
-      </p>
+    <main>
+    <section class="page-banner">
+      <h1>What I’m Doing Now</h1>
+      <p>A living snapshot of current focus</p>
+    </section>
 
-      <div class="now-grid">
-        <div class="now-card">
+    <div class="container">
+<div class="now-grid">
+        <div class="now-card reveal">
           <div class="icon">📚</div>
           <h3>Learning</h3>
-          <p>Deepening HTML &amp; CSS, getting comfortable with Git workflows, and exploring how simple JavaScript can make a static site feel more alive.</p>
+          <p>Deepening Python &amp; SQL, getting comfortable with Git workflows, and exploring Cybersecurity.</p>
           <span class="status">In progress</span>
         </div>
 
-        <div class="now-card">
+        <div class="now-card reveal">
           <div class="icon">🛠️</div>
           <h3>Building</h3>
-          <p>This portfolio website itself — adding new sections, polishing the design, and preparing it for GitHub Pages.</p>
+          <p>This portfolio website itself. Besides that, I am working on a dictionary builder for brute-force attacks on CTFs.</p>
           <span class="status">Active project</span>
         </div>
 
-        <div class="now-card">
+        <div class="now-card reveal">
           <div class="icon">📖</div>
           <h3>Reading</h3>
-          <p>A mix of course materials and short articles about clean code, design systems, and how real products are built.</p>
+          <p>Networking and database management systems.</p>
           <span class="status">Ongoing</span>
         </div>
 
-        <div class="now-card">
+        <div class="now-card reveal">
           <div class="icon">🎧</div>
           <h3>Listening</h3>
-          <p>Focus playlists while coding, plus the occasional podcast about technology and creative work. (Replace with your actual favourites.)</p>
+          <p>"Everywhere at the End of Time" (C2 is my fav)</p>
           <span class="status">Background fuel</span>
         </div>
 
-        <div class="now-card">
+        <div class="now-card reveal">
           <div class="icon">🎯</div>
           <h3>Current Goal</h3>
-          <p>Finish a clean, personal portfolio that feels like me, host it publicly, and keep adding real projects as I complete them.</p>
+          <p>Finish a clean, personal portfolio that feels like me. And dive much further into security analyst role.</p>
           <span class="status">Top priority</span>
         </div>
 
-        <div class="now-card">
+        <div class="now-card reveal">
           <div class="icon">🌱</div>
           <h3>Outside Code</h3>
-          <p>Trying to keep a healthy balance — walks, conversations with friends, and the occasional completely offline afternoon.</p>
+          <p>Take care of my health and ALWAYS TAKE MY MEDICINE! (I hope I will...)</p>
           <span class="status">Always important</span>
         </div>
       </div>
 
       <p class="text-center mt-2" style="color:var(--text-muted); font-size:0.9rem;">
-        Inspired by the classic “/now” page idea — a page that tells visitors what you’re up to right now instead of only what you’ve done in the past.
+        This page is a living snapshot of what I’m currently focused on. It will change as my interests and projects evolve.
       </p>
     </div>
   </main>
 
   <footer>
+    <div class="footer-accent" aria-hidden="true"></div>
     <div class="footer-inner">
-      <p class="footer-text">&copy; 2026 Arif. All rights reserved.</p>
-      <div class="social-links">
-        <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
-          <img src="github-logo.png" alt="GitHub" class="social-icon">
-        </a>
-        <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
-          <img src="linkedin-logo.png" alt="LinkedIn" class="social-icon">
-        </a>
+      <div class="footer-brand">
+        <span class="footer-logo">Arif</span>
+        <p class="footer-text">&copy; 2026 Arif Aliyev [BroadSpectrumAntiBiotics]. All rights reserved.</p>
+      </div>
+      <div class="footer-meta">
+        <span class="footer-page-tag"></span>
+        <div class="social-links">
+          <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
+            <img src="assets/github.png" alt="GitHub" class="social-icon">
+          </a>
+          <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
+            <img src="assets/linkedin.png" alt="LinkedIn" class="social-icon">
+          </a>
+        </div>
       </div>
     </div>
   </footer>
