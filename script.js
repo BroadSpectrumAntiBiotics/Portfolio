@@ -1,11 +1,10 @@
-/* Simple interactivity for the portfolio */
+/* Example-site interactions */
 
 document.addEventListener('DOMContentLoaded', () => {
-  // ========== Dark / Light mode toggle ==========
+  // ========== Dark / Light mode ==========
   const toggleBtn = document.getElementById('theme-toggle');
   const body = document.body;
 
-  // Load saved preference
   const saved = localStorage.getItem('theme');
   if (saved === 'dark') {
     body.classList.add('dark');
@@ -21,37 +20,108 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ========== Mobile nav ==========
+  const navToggle = document.getElementById('nav-toggle');
+  const siteNav = document.getElementById('site-nav');
+
+  if (navToggle && siteNav) {
+    navToggle.addEventListener('click', () => {
+      const open = siteNav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    });
+
+    // Close menu after navigating (same-page feel on small screens)
+    siteNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        siteNav.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        navToggle.setAttribute('aria-label', 'Open menu');
+      });
+    });
+  }
+
+  // ========== Footer page tag ==========
+  const tag = document.querySelector('.footer-page-tag');
+  if (tag) {
+    const pageLabels = {
+      'page-home': 'Home',
+      'page-about': 'About',
+      'page-projects': 'Projects',
+      'page-gallery': 'Gallery',
+      'page-timeline': 'Timeline',
+      'page-now': 'Now',
+      'page-blog': 'Blog',
+      'page-resume': 'Resume quest',
+    };
+    for (const [cls, label] of Object.entries(pageLabels)) {
+      if (body.classList.contains(cls)) {
+        tag.textContent = label;
+        break;
+      }
+    }
+  }
+
+  // ========== Scroll reveal ==========
+  const revealEls = document.querySelectorAll('.reveal');
+  if (revealEls.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('visible'));
+  }
+
   // ========== Gallery lightbox ==========
   const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
   const lightboxTitle = document.getElementById('lightbox-title');
   const lightboxDesc = document.getElementById('lightbox-desc');
-  const lightboxIcon = document.getElementById('lightbox-icon');
   const closeBtn = document.querySelector('.lightbox-close');
 
-  document.querySelectorAll('.gallery-item').forEach(item => {
+  document.querySelectorAll('.gallery-item').forEach((item) => {
     item.addEventListener('click', () => {
       if (!lightbox) return;
-      lightboxTitle.textContent = item.dataset.title || 'Gallery item';
-      lightboxDesc.textContent = item.dataset.desc || '';
-      lightboxIcon.textContent = item.dataset.icon || '🖼️';
+      const src = item.dataset.src || item.querySelector('img')?.src;
+      const title = item.dataset.title || 'Gallery item';
+      const desc = item.dataset.desc || '';
+
+      if (lightboxImg && src) {
+        lightboxImg.src = src;
+        lightboxImg.alt = title;
+      }
+      if (lightboxTitle) lightboxTitle.textContent = title;
+      if (lightboxDesc) lightboxDesc.textContent = desc;
+
       lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
     });
   });
 
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => lightbox.classList.remove('active'));
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove('active');
+    document.body.style.overflow = '';
   }
+
+  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
 
   if (lightbox) {
     lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) lightbox.classList.remove('active');
+      if (e.target === lightbox) closeLightbox();
     });
   }
 
-  // Escape key closes lightbox
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && lightbox) {
-      lightbox.classList.remove('active');
-    }
+    if (e.key === 'Escape') closeLightbox();
   });
 });
