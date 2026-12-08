@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#047857"/>
+  </linearGradient></defs>
+  <rect width="1200" height="675" fill="url(#g)"/>
+  <text x="600" y="337" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="system-ui,sans-serif" font-size="32" font-weight="600">Shot 04</text>
+  <text x="600" y="377" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-family="system-ui,sans-serif" font-size="16">1200×675 · replace me</text>
+</svg>
