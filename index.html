@@ -7,11 +7,11 @@
   <link rel="stylesheet" href="styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="page-home">
   <header>
     <div class="nav-container">
       <a href="index.html" class="logo">Arif</a>
-      <nav>
+      <nav id="site-nav">
         <ul>
           <li><a href="index.html" class="active">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -19,10 +19,16 @@
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="timeline.html">Timeline</a></li>
           <li><a href="now.html">Now</a></li>
+          <li><a href="resume.html">Resume</a></li>
           <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <div class="nav-actions">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      </div>
     </div>
   </header>
 
@@ -30,15 +36,18 @@
     <!-- Hero -->
     <section class="hero">
       <div class="hero-inner">
-        <img src="sources/your-photo.png" alt="Photo of Arif" class="hero-photo">
+        <img src="assets/your-photo.png" alt="Photo of Arif" class="hero-photo">
         <div class="hero-content">
           <h1>Hello! I'm Arif.</h1>
-          <p class="tagline">Indie software developer & student</p>
+          <p class="tagline">Indie software/tool developer & student</p>
           <p>
             I build small tools and projects that help the people around me.
-            My secret ingredient in everything I make is genuine care —
-            code written with intention, not just for a grade.
+            
+            This is my personal space to share what I’m working on, what I’m learning, and the things that inspire me.
           </p>
+          <p><strong>
+            Note: Even though the website was created using AI, the content is 100% my own (all entries, blogs, monologues, etc). I just used AI to help me with the design and layout of the website. 
+          </strong></p>
           <div class="btn-group">
             <a href="about.html" class="btn btn-primary">About Me</a>
             <a href="projects.html" class="btn btn-secondary">Projects</a>
@@ -53,56 +62,66 @@
       <h2 class="section-title">Explore</h2>
       <p class="section-intro">A few places to start wandering around the site.</p>
       <div class="about-grid">
-        <a href="gallery.html" class="about-card" style="text-decoration:none;">
+        <a href="gallery.html" class="about-card reveal" style="text-decoration:none;">
           <h2>🖼️ Gallery</h2>
           <p>Photos, screenshots and visual moments collected along the way. Click any card for more.</p>
         </a>
-        <a href="timeline.html" class="about-card" style="text-decoration:none;">
+        <a href="timeline.html" class="about-card reveal" style="text-decoration:none;">
           <h2>⏳ Life Timeline</h2>
-          <p>From age 6 until now — the small milestones, hobbies and turning points that shaped me.</p>
+          <p>From age 6 until now. The small milestones, hobbies and turning points that shaped me.</p>
         </a>
-        <a href="now.html" class="about-card" style="text-decoration:none;">
+        <a href="now.html" class="about-card reveal" style="text-decoration:none;">
           <h2>📍 Now</h2>
-          <p>What I’m currently learning, building, reading and listening to this month.</p>
+          <p>What I’m currently learning, building, reading and listening.</p>
         </a>
-        <a href="projects.html" class="about-card" style="text-decoration:none;">
+        <a href="projects.html" class="about-card reveal" style="text-decoration:none;">
           <h2>🛠️ Projects</h2>
-          <p>Course work and personal experiments — from Hour of Code to robotics and beyond.</p>
+          <p>Course work and personal experiments. From engineering to indie games and beyond.</p>
         </a>
       </div>
     </section>
 
     <!-- Quotes section -->
     <section class="quotes-section">
-      <h2 class="section-title">Words I Like</h2>
-      <p class="section-intro">A few quotes that stick with me (placeholders for now).</p>
+      <h2 class="section-title">Words I Like!!!</h2>
+      <p class="section-intro">A few quotes that stick with me... seriously.</p>
       <div class="quotes-grid">
-        <div class="quote-card">
-          <p>“The loud claim fades; the quiet deed remains.”</p>
-          <div class="author">— Tao Te Ching</div>
+        <div class="quote-card reveal">
+          <p>“One thing is equal for all... and that is death.”</p>
+          <div class="author">— A blonde maniac</div>
         </div>
-        <div class="quote-card">
-          <p>“Simplicity is the ultimate sophistication.”</p>
-          <div class="author">— Leonardo da Vinci</div>
+        <div class="quote-card reveal">
+          <p>“Every life is created equal.”</p>
+          <div class="author">— Doctor who's trying to stop that blonde</div>
         </div>
-        <div class="quote-card">
-          <p>“Done is better than perfect… but perfect is still worth aiming for.”</p>
-          <div class="author">— Placeholder quote</div>
+        <div class="quote-card reveal">
+          <p>“Do what you like, man.”</p>
+          <div class="author">— Me</div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
+    <div class="footer-accent" aria-hidden="true"></div>
     <div class="footer-inner">
-      <p class="footer-text">&copy; 2026 Arif. All rights reserved.</p>
-      <div class="social-links">
-        <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
-          <img src="github-logo.png" alt="GitHub" class="social-icon">
-        </a>
-        <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
-          <img src="linkedin-logo.png" alt="LinkedIn" class="social-icon">
-        </a>
+      <div class="footer-brand">
+        <span class="footer-logo">Arif</span>
+        <p class="footer-text">&copy; 2026 Arif Aliyev [BroadSpectrumAntiBiotics]. All rights reserved.</p>
+      </div>
+      <div class="footer-meta">
+        <span class="footer-page-tag"></span>
+        <div class="social-links">
+          <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
+            <img src="assets/github.png" alt="GitHub" class="social-icon">
+          </a>
+          <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
+            <img src="assets/linkedin.png" alt="LinkedIn" class="social-icon">
+          </a>
+          <a href="https://github.com/BroadSpectrumAntiBiotics/Portfolio" target="_blank" rel="noopener" title="Repository to this website">
+            <img src="assets/image.png" alt="Repo" class="social-icon">
+          </a>
+        </div>
       </div>
     </div>
   </footer>
