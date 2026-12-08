@@ -7,11 +7,11 @@
   <link rel="stylesheet" href="styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="page-timeline">
   <header>
     <div class="nav-container">
       <a href="index.html" class="logo">Arif</a>
-      <nav>
+      <nav id="site-nav">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -19,91 +19,96 @@
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="timeline.html" class="active">Timeline</a></li>
           <li><a href="now.html">Now</a></li>
+          <li><a href="resume.html">Resume</a></li>
           <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <div class="nav-actions">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <div class="container">
-      <h1 class="section-title">Life Timeline</h1>
-      <p class="section-intro">
-        From age 6 until now. Every entry is currently a placeholder —
-        replace the titles and short stories with your real memories.
-      </p>
+    <main>
+    <section class="page-banner">
+      <h1>Life Timeline</h1>
+      <p>From age 6 until now</p>
+    </section>
 
-      <div class="timeline">
-        <div class="timeline-item">
+    <div class="container">
+<div class="timeline">
+        <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <span class="timeline-age">Age 6</span>
-            <h3>First Curious Questions</h3>
-            <p>Started asking how everything worked — toys, remote controls, the computer at home. The beginning of a lifelong habit of taking things apart (sometimes literally).</p>
+            <h3>Like grandpa, like grandkid...</h3>
+            <p>I loved watching my grandfather use his computer. Well... he wouldn't code anything, but the power that device held was still visible to my young soul. (I am bad at literature, yet, I think I wrote a beautiful line)</p>
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <span class="timeline-age">Age 8</span>
             <h3>Games &amp; Imagination</h3>
-            <p>Spent hours inventing rules for games with friends and drawing maps of imaginary worlds. Early practice in systems thinking, even if it didn’t feel like it at the time.</p>
+            <p>I loved how I could connect with people 20 years older than me to play survival games (Unturned, by the time). I was good with my school as well. The top of my class, as always.</p>
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <span class="timeline-age">Age 10</span>
-            <h3>First Time Online</h3>
-            <p>Discovered the internet in a real way — searching for answers, watching tutorials, and realising there was an endless library of knowledge waiting.</p>
+            <span class="timeline-age">Age 11</span>
+            <h3>Second life</h3>
+            <p>I got diagnosed with a serious disease (actually, more than one). Turned my life upside down and I couldn't go to school for the rest of my life.</p>
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <span class="timeline-age">Age 12</span>
-            <h3>Trying to Build Something</h3>
-            <p>Attempted the first tiny “programs” or websites (probably broken). The satisfaction of seeing something I made appear on a screen was addictive.</p>
+            <h3>Built a base</h3>
+            <p>Wrote my first Python program (statistical calculations something). The idea of unlimited power, being able to create whatever you want fascinated me. So... I dug further into Python.</p>
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <span class="timeline-age">Age 14</span>
             <h3>Deeper into Tech</h3>
-            <p>Started following creators who built tools and explained code. Slowly moved from consuming content to wanting to create it myself.</p>
+            <p>Started taking a peek at Cybersecurity. I learned networking and became a script kiddie. I was able to watch the traffic of my own local network and even intercept it.</p>
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <span class="timeline-age">Age 16</span>
             <h3>Real Projects Begin</h3>
-            <p>Built the first few useful (or almost useful) things for myself and friends. Learned that shipping something imperfect is better than waiting for perfect.</p>
+            <p>I suddenly started coding Lithani (my own game), and then I got my CS50p certificate. Worked on web scraping tools to help students with university admissions.</p>
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <span class="timeline-age">Age 18</span>
+            <span class="timeline-age">Age 17</span>
             <h3>Starting University / SITE 1101</h3>
-            <p>Began formal studies and this portfolio project. Learning to document work properly, use Git, and think about how systems fit together.</p>
+            <p>My ADA life began. I mastered Python and shifted all my mind into the Cybersecurity field. Thanks to my SITE 1101 instructor Ismayil Shahaliyev(<a href="https://www.shahaliyev.org">shahaliyev.org</a>) for inspiring me to open up my own portfolio (I decided this after I saw yours, or I wouldn't ever have a portfolio).</p>
           </div>
         </div>
 
-        <div class="timeline-item">
+        <div class="timeline-item reveal">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
             <span class="timeline-age">Now</span>
-            <h3>Building in Public</h3>
-            <p>Continuing to learn by making real things, writing about them, and sharing the process. This website is part of that journey.</p>
+            <h3>Living as much as I can</h3>
+            <p>Continuing to learn by making real things, writing about them, and sharing the process. This website is a part of what I will leave behind.</p>
           </div>
         </div>
       </div>
@@ -111,15 +116,22 @@
   </main>
 
   <footer>
+    <div class="footer-accent" aria-hidden="true"></div>
     <div class="footer-inner">
-      <p class="footer-text">&copy; 2026 Arif. All rights reserved.</p>
-      <div class="social-links">
-        <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
-          <img src="github-logo.png" alt="GitHub" class="social-icon">
-        </a>
-        <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
-          <img src="linkedin-logo.png" alt="LinkedIn" class="social-icon">
-        </a>
+      <div class="footer-brand">
+        <span class="footer-logo">Arif</span>
+        <p class="footer-text">&copy; 2026 Arif Aliyev [BroadSpectrumAntiBiotics]. All rights reserved.</p>
+      </div>
+      <div class="footer-meta">
+        <span class="footer-page-tag"></span>
+        <div class="social-links">
+          <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
+            <img src="assets/github.png" alt="GitHub" class="social-icon">
+          </a>
+          <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
+            <img src="assets/linkedin.png" alt="LinkedIn" class="social-icon">
+          </a>
+        </div>
       </div>
     </div>
   </footer>
