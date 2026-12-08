@@ -7,11 +7,11 @@
   <link rel="stylesheet" href="styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="page-blog">
   <header>
     <div class="nav-container">
       <a href="index.html" class="logo">Arif</a>
-      <nav>
+      <nav id="site-nav">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -19,22 +19,30 @@
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="timeline.html">Timeline</a></li>
           <li><a href="now.html">Now</a></li>
+          <li><a href="resume.html">Resume</a></li>
           <li><a href="blog.html" class="active">Blog</a></li>
         </ul>
       </nav>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <div class="nav-actions">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      </div>
     </div>
   </header>
 
-  <main>
+    <main>
+    <section class="page-banner">
+      <h1>Blog</h1>
+      <p>Notes on learning and building</p>
+    </section>
+
     <div class="container">
-      <h1 class="section-title">Blog</h1>
-      <p class="section-intro">
-        Occasional notes on what I’m learning and building. All posts below are placeholders.
-      </p>
+<p class="section-intro">All posts below are placeholders until you write your own.</p>
 
       <div class="blog-list">
-        <article class="blog-card">
+        <article class="blog-card reveal">
           <h2>Expanding the Portfolio</h2>
           <p class="blog-meta">December 2026</p>
           <p>
@@ -43,7 +51,7 @@
           </p>
         </article>
 
-        <article class="blog-card">
+        <article class="blog-card reveal">
           <h2>Starting My Portfolio Site</h2>
           <p class="blog-meta">Fall 2026</p>
           <p>
@@ -54,7 +62,7 @@
           </p>
         </article>
 
-        <article class="blog-card">
+        <article class="blog-card reveal">
           <h2>Learning by Building</h2>
           <p class="blog-meta">Fall 2026</p>
           <p>
@@ -69,15 +77,22 @@
   </main>
 
   <footer>
+    <div class="footer-accent" aria-hidden="true"></div>
     <div class="footer-inner">
-      <p class="footer-text">&copy; 2026 Arif. All rights reserved.</p>
-      <div class="social-links">
-        <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
-          <img src="github-logo.png" alt="GitHub" class="social-icon">
-        </a>
-        <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
-          <img src="linkedin-logo.png" alt="LinkedIn" class="social-icon">
-        </a>
+      <div class="footer-brand">
+        <span class="footer-logo">Arif</span>
+        <p class="footer-text">&copy; 2026 Arif Aliyev [BroadSpectrumAntiBiotics]. All rights reserved.</p>
+      </div>
+      <div class="footer-meta">
+        <span class="footer-page-tag"></span>
+        <div class="social-links">
+          <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
+            <img src="assets/github.png" alt="GitHub" class="social-icon">
+          </a>
+          <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
+            <img src="assets/linkedin.png" alt="LinkedIn" class="social-icon">
+          </a>
+        </div>
       </div>
     </div>
   </footer>

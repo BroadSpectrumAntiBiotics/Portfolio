@@ -7,11 +7,11 @@
   <link rel="stylesheet" href="styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="page-gallery">
   <header>
     <div class="nav-container">
       <a href="index.html" class="logo">Arif</a>
-      <nav>
+      <nav id="site-nav">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About</a></li>
@@ -19,85 +19,131 @@
           <li><a href="gallery.html" class="active">Gallery</a></li>
           <li><a href="timeline.html">Timeline</a></li>
           <li><a href="now.html">Now</a></li>
+          <li><a href="resume.html">Resume</a></li>
           <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <div class="nav-actions">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      </div>
     </div>
   </header>
 
-  <main>
+    <main>
+    <section class="page-banner">
+      <h1>Gallery</h1>
+      <p>Visual moments — boxes size to each shot</p>
+    </section>
+
     <div class="container">
-      <h1 class="section-title">Gallery</h1>
-      <p class="section-intro">
-        Visual moments, screenshots and memories. Click any card to open a larger view.
-        All images are currently placeholders — swap them for real photos later.
-      </p>
+<p class="section-intro">Click any image for a larger view. Swap files in the gallery folder to use your own photos.</p>
 
       <div class="gallery-grid">
-        <div class="gallery-item" data-title="First Code" data-desc="The very first lines of HTML I ever wrote and actually saw in a browser." data-icon="💻">
-          <div class="placeholder-content">💻<br>First Code</div>
+        <!-- Landscape 3:2 -->
+        <div class="gallery-item reveal"
+             data-title="First Code"
+             data-desc="The very first lines of HTML I ever wrote and actually saw in a browser."
+             data-src="gallery/photo-01.svg">
+          <img src="gallery/photo-01.svg" alt="First Code – placeholder">
           <div class="caption">First Code</div>
         </div>
 
-        <div class="gallery-item" data-title="Robotics Day" data-desc="Working on the robotics challenge — motors, sensors and a lot of trial and error." data-icon="🤖">
-          <div class="placeholder-content">🤖<br>Robotics Day</div>
+        <!-- Portrait 2:3 -->
+        <div class="gallery-item reveal"
+             data-title="Robotics Day"
+             data-desc="Working on the robotics challenge — motors, sensors and a lot of trial and error."
+             data-src="gallery/photo-02.svg">
+          <img src="gallery/photo-02.svg" alt="Robotics Day – placeholder">
           <div class="caption">Robotics Day</div>
         </div>
 
-        <div class="gallery-item" data-title="Whiteboard Ideas" data-desc="Sketching out how the portfolio site should feel before opening the code editor." data-icon="✏️">
-          <div class="placeholder-content">✏️<br>Whiteboard Ideas</div>
+        <!-- Square -->
+        <div class="gallery-item reveal"
+             data-title="Whiteboard Ideas"
+             data-desc="Sketching out how the portfolio site should feel before opening the code editor."
+             data-src="gallery/photo-03.svg">
+          <img src="gallery/photo-03.svg" alt="Whiteboard Ideas – placeholder">
           <div class="caption">Whiteboard Ideas</div>
         </div>
 
-        <div class="gallery-item" data-title="Late Night Commit" data-desc="That satisfying moment when everything finally works and you push the commit." data-icon="🌙">
-          <div class="placeholder-content">🌙<br>Late Night Commit</div>
+        <!-- Wide 16:9 -->
+        <div class="gallery-item reveal"
+             data-title="Late Night Commit"
+             data-desc="That satisfying moment when everything finally works and you push the commit."
+             data-src="gallery/photo-04.svg">
+          <img src="gallery/photo-04.svg" alt="Late Night Commit – placeholder">
           <div class="caption">Late Night Commit</div>
         </div>
 
-        <div class="gallery-item" data-title="Campus Walk" data-desc="A quiet walk between classes — the best time to think about the next project." data-icon="🌳">
-          <div class="placeholder-content">🌳<br>Campus Walk</div>
+        <!-- Landscape SVG -->
+        <div class="gallery-item reveal"
+             data-title="Campus Walk"
+             data-desc="A quiet walk between classes — the best time to think about the next project."
+             data-src="gallery/photo-05.svg">
+          <img src="gallery/photo-05.svg" alt="Campus Walk – placeholder">
           <div class="caption">Campus Walk</div>
         </div>
 
-        <div class="gallery-item" data-title="Team Moment" data-desc="Working with classmates on a shared problem and finally solving it together." data-icon="🤝">
-          <div class="placeholder-content">🤝<br>Team Moment</div>
+        <!-- Tall portrait SVG -->
+        <div class="gallery-item reveal"
+             data-title="Team Moment"
+             data-desc="Working with classmates on a shared problem and finally solving it together."
+             data-src="gallery/photo-06.svg">
+          <img src="gallery/photo-06.svg" alt="Team Moment – placeholder">
           <div class="caption">Team Moment</div>
         </div>
 
-        <div class="gallery-item" data-title="Design Experiment" data-desc="Trying a new colour palette and layout for the portfolio before settling on the current one." data-icon="🎨">
-          <div class="placeholder-content">🎨<br>Design Experiment</div>
+        <!-- Extra-wide SVG -->
+        <div class="gallery-item reveal"
+             data-title="Design Experiment"
+             data-desc="Trying a new colour palette and layout for the portfolio before settling on the current one."
+             data-src="gallery/photo-07.svg">
+          <img src="gallery/photo-07.svg" alt="Design Experiment – placeholder">
           <div class="caption">Design Experiment</div>
         </div>
 
-        <div class="gallery-item" data-title="Coffee &amp; Code" data-desc="The classic combination that fuels most of the late-night debugging sessions." data-icon="☕">
-          <div class="placeholder-content">☕<br>Coffee &amp; Code</div>
+        <!-- Square SVG -->
+        <div class="gallery-item reveal"
+             data-title="Coffee &amp; Code"
+             data-desc="The classic combination that fuels most of the late-night debugging sessions."
+             data-src="gallery/photo-08.svg">
+          <img src="gallery/photo-08.svg" alt="Coffee &amp; Code – placeholder">
           <div class="caption">Coffee &amp; Code</div>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- Lightbox modal -->
+  <!-- Lightbox modal – shows the real photo -->
   <div class="lightbox" id="lightbox">
     <div class="lightbox-content">
       <button class="lightbox-close" aria-label="Close">&times;</button>
-      <div class="big-icon" id="lightbox-icon">🖼️</div>
+      <img id="lightbox-img" src="" alt="">
       <h2 id="lightbox-title">Title</h2>
-      <p id="lightbox-desc" style="margin-top:0.75rem; color:var(--text-muted);"></p>
+      <p id="lightbox-desc"></p>
     </div>
   </div>
 
   <footer>
+    <div class="footer-accent" aria-hidden="true"></div>
     <div class="footer-inner">
-      <p class="footer-text">&copy; 2026 Arif. All rights reserved.</p>
-      <div class="social-links">
-        <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
-          <img src="github-logo.png" alt="GitHub" class="social-icon">
-        </a>
-        <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
-          <img src="linkedin-logo.png" alt="LinkedIn" class="social-icon">
-        </a>
+      <div class="footer-brand">
+        <span class="footer-logo">Arif</span>
+        <p class="footer-text">&copy; 2026 Arif Aliyev [BroadSpectrumAntiBiotics]. All rights reserved.</p>
+      </div>
+      <div class="footer-meta">
+        <span class="footer-page-tag"></span>
+        <div class="social-links">
+          <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
+            <img src="assets/github.png" alt="GitHub" class="social-icon">
+          </a>
+          <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
+            <img src="assets/linkedin.png" alt="LinkedIn" class="social-icon">
+          </a>
+        </div>
       </div>
     </div>
   </footer>
