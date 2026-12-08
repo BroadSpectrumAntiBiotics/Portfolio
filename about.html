@@ -7,11 +7,11 @@
   <link rel="stylesheet" href="styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="page-about">
   <header>
     <div class="nav-container">
       <a href="index.html" class="logo">Arif</a>
-      <nav>
+      <nav id="site-nav">
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html" class="active">About</a></li>
@@ -19,69 +19,77 @@
           <li><a href="gallery.html">Gallery</a></li>
           <li><a href="timeline.html">Timeline</a></li>
           <li><a href="now.html">Now</a></li>
+          <li><a href="resume.html">Resume</a></li>
           <li><a href="blog.html">Blog</a></li>
         </ul>
       </nav>
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      <div class="nav-actions">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">🌙</button>
+      </div>
     </div>
   </header>
 
-  <main>
+    <main>
+    <section class="page-banner">
+      <h1>About Me</h1>
+      <p>Student at ADA · self-taught builder · security-curious</p>
+    </section>
+
     <div class="container">
-      <h1 class="section-title">About Me</h1>
-      <p class="section-intro">
+<p class="section-intro">
         A short look at who I am, what I’m studying, and the things I enjoy working on.
-        (All text below is placeholder — replace with your real story.)
       </p>
 
       <div class="about-grid">
-        <div class="about-card">
+        <div class="about-card reveal">
           <h2>Background</h2>
           <p>
-            I’m a student currently taking SITE 1101 (Principles of Information Systems).
-            Outside of class I like building small software tools that solve everyday
-            problems for friends and family. I prefer clear, simple solutions over
-            complicated ones.
+            I’m a student currently at ADA University.
+            Outside of classes I like building small software tools that solve everyday
+            problems for friends and family. I prefer things that I enjoy rather than studying rigorously for exams. I am 100% self-taught in programming and I love learning new things. I am also a very sad person, but happy at the same time.
           </p>
         </div>
 
-        <div class="about-card">
+        <div class="about-card reveal">
           <h2>What I’m Learning</h2>
           <ul>
-            <li>HTML, CSS, and a bit of JavaScript</li>
+            <li>Python, specifically, streamlit</li>
             <li>Version control with Git and GitHub</li>
-            <li>How information systems work in the real world</li>
-            <li>Writing about my own projects clearly</li>
+            <li>Cybersecurity; finishing CS50cs and CJSA on NetAcad</li>
+            <li>Psychology. YES! I really am a weird person.</li>
           </ul>
         </div>
 
-        <div class="about-card">
+        <div class="about-card reveal">
           <h2>Interests</h2>
           <ul>
             <li>Indie software development</li>
             <li>Helpful automation and small tools</li>
-            <li>Clean design and readable code</li>
-            <li>Learning by building real things</li>
+            <li>Clean design and readable code (no, i'm lying)</li>
+            <li>Learning by building real things (i even built a tool that helped many students!)</li>
           </ul>
         </div>
 
-        <div class="about-card">
-          <h2>Skills (placeholder levels)</h2>
+        <div class="about-card reveal">
+          <h2>Skills</h2>
           <div class="skill-bar">
-            <label><span>HTML &amp; CSS</span><span>75%</span></label>
-            <div class="skill-track"><div class="skill-fill" style="width:75%"></div></div>
-          </div>
-          <div class="skill-bar">
-            <label><span>JavaScript</span><span>40%</span></label>
+            <label><span>HTML &amp; CSS</span><span>40%</span></label>
             <div class="skill-track"><div class="skill-fill" style="width:40%"></div></div>
           </div>
           <div class="skill-bar">
-            <label><span>Git / GitHub</span><span>55%</span></label>
-            <div class="skill-track"><div class="skill-fill" style="width:55%"></div></div>
+            <label><span>Python</span><span>85%</span></label>
+            <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
           </div>
           <div class="skill-bar">
-            <label><span>Problem solving</span><span>70%</span></label>
-            <div class="skill-track"><div class="skill-fill" style="width:70%"></div></div>
+            <label><span>Git / GitHub</span><span>80%</span></label>
+            <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+          </div>
+          <div class="skill-bar">
+            <label><span>Love for coding</span><span>200%</span></label>
+            <div class="skill-track"><div class="skill-fill" style="width:200%"></div></div>
           </div>
         </div>
       </div>
@@ -89,15 +97,22 @@
   </main>
 
   <footer>
+    <div class="footer-accent" aria-hidden="true"></div>
     <div class="footer-inner">
-      <p class="footer-text">&copy; 2026 Arif. All rights reserved.</p>
-      <div class="social-links">
-        <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
-          <img src="github-logo.png" alt="GitHub" class="social-icon">
-        </a>
-        <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
-          <img src="linkedin-logo.png" alt="LinkedIn" class="social-icon">
-        </a>
+      <div class="footer-brand">
+        <span class="footer-logo">Arif</span>
+        <p class="footer-text">&copy; 2026 Arif Aliyev [BroadSpectrumAntiBiotics]. All rights reserved.</p>
+      </div>
+      <div class="footer-meta">
+        <span class="footer-page-tag"></span>
+        <div class="social-links">
+          <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
+            <img src="assets/github.png" alt="GitHub" class="social-icon">
+          </a>
+          <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
+            <img src="assets/linkedin.png" alt="LinkedIn" class="social-icon">
+          </a>
+        </div>
       </div>
     </div>
   </footer>
