@@ -5,6 +5,7 @@ A personal portfolio site for **Arif**, an indie software/tool developer and stu
 Github Pages link: [Portfolio](https://broadspectrumantibiotics.github.io/Portfolio)
 
 Special Domain link: [nazirova.com](https://nazirova.com)
+
 ---
 
 ## Features
