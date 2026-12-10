@@ -2,362 +2,221 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-  <title>Resume – Arif (Interactive)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Terminal – Arif</title>
   <link rel="stylesheet" href="styles.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    .game-wrap {
-      max-width: 980px;
+    body.page-resume {
+      --term-bg: #0c0f14;
+      --term-panel: #12161e;
+      --term-border: #1e2633;
+      --term-text: #d7e0ea;
+      --term-dim: #7d8a99;
+      --term-green: #3dd68c;
+      --term-cyan: #5cc8ff;
+      --term-yellow: #f5c542;
+      --term-red: #ff6b7a;
+      --term-purple: #b794f6;
+    }
+
+    .term-page {
+      max-width: 920px;
       margin: 0 auto;
-      padding: 1rem 0.85rem 2rem;
+      padding: 1.25rem 1rem 2.5rem;
     }
 
-    /* HUD */
-    .game-hud {
+    .term-intro {
+      margin-bottom: 1rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .term-intro strong { color: var(--accent); }
+
+    .term-layout {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 0.65rem;
-      margin-bottom: 0.65rem;
+      gap: 1rem;
     }
-    @media (min-width: 640px) {
-      .game-hud { grid-template-columns: 1fr auto auto; }
-    }
-
-    .hud-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.65rem 0.9rem;
-      box-shadow: var(--card-shadow);
+    @media (min-width: 860px) {
+      .term-layout {
+        grid-template-columns: 1fr 280px;
+        align-items: start;
+      }
     }
 
-    .hud-player {
+    .terminal {
+      background: var(--term-bg);
+      border: 1px solid var(--term-border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+    }
+
+    .term-titlebar {
       display: flex;
       align-items: center;
-      gap: 0.65rem;
+      gap: 0.5rem;
+      padding: 0.65rem 0.9rem;
+      background: #0a0d12;
+      border-bottom: 1px solid var(--term-border);
     }
-    .hud-player img {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 2px solid var(--accent);
+    .term-dot {
+      width: 10px; height: 10px; border-radius: 50%;
     }
-    .hud-player h1 {
-      font-size: 0.98rem;
-      color: var(--primary);
-      line-height: 1.2;
-    }
-    body.dark .hud-player h1 { color: var(--accent); }
-    .hud-player p { font-size: 0.72rem; color: var(--text-muted); }
-
-    .hud-xp { min-width: 150px; }
-    .hud-xp-label {
-      display: flex; justify-content: space-between;
-      font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.2rem;
-    }
-    .hud-xp-track {
-      height: 9px; background: var(--border); border-radius: 5px; overflow: hidden;
-    }
-    .hud-xp-fill {
-      height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--accent), #ff9f1a);
-      border-radius: 5px; transition: width 0.35s ease;
+    .term-dot.r { background: #ff5f57; }
+    .term-dot.y { background: #febc2e; }
+    .term-dot.g { background: #28c840; }
+    .term-titlebar span {
+      margin-left: 0.5rem;
+      font-size: 0.78rem;
+      color: var(--term-dim);
     }
 
-    .hud-stats {
-      display: flex; gap: 0.85rem; align-items: center;
-      font-size: 0.8rem; color: var(--text-muted);
+    .term-body {
+      height: min(58vh, 480px);
+      overflow-y: auto;
+      padding: 0.9rem 1rem;
+      color: var(--term-text);
+      font-size: 0.86rem;
+      line-height: 1.55;
     }
-    .hud-stats strong { color: var(--accent); font-size: 1rem; }
-
-    .game-hint {
-      font-size: 0.78rem; color: var(--text-muted);
-      text-align: center; margin-bottom: 0.55rem; line-height: 1.5;
-    }
-    .game-hint kbd {
-      display: inline-block; background: var(--bg-alt);
-      border: 1px solid var(--border); border-radius: 4px;
-      padding: 0.05rem 0.35rem; font-size: 0.72rem; font-family: inherit;
-    }
-
-    /* Stage */
-    .game-stage {
-      position: relative;
-      height: min(52vh, 340px);
-      min-height: 260px;
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: linear-gradient(180deg, #0d2137 0%, #132f4c 55%, #1a3a5c 100%);
-      box-shadow: var(--card-shadow);
-      touch-action: none;
-    }
-    body:not(.dark) .game-stage {
-      background: linear-gradient(180deg, #c5ddf5 0%, #e8f1fa 50%, #d4e4f7 100%);
-    }
-
-    .parallax {
-      position: absolute; inset: 0; pointer-events: none;
-      background:
-        radial-gradient(ellipse at 20% 30%, rgba(255,204,0,0.08), transparent 50%),
-        radial-gradient(ellipse at 80% 20%, rgba(0,100,180,0.12), transparent 45%);
-    }
-
-    .game-world {
-      position: absolute; left: 0; bottom: 0;
-      height: 100%; width: 3200px;
-    }
-
-    .game-ground {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 44px;
-      background: linear-gradient(180deg, var(--primary-light), var(--primary));
-      border-top: 3px solid var(--accent);
-    }
-    .game-ground::after {
-      content: '';
-      position: absolute; inset: 0;
-      background: repeating-linear-gradient(90deg, transparent, transparent 36px, rgba(255,204,0,0.1) 36px, rgba(255,204,0,0.1) 38px);
-    }
-
-    /* Platforms */
-    .platform {
-      position: absolute;
-      height: 14px;
-      background: linear-gradient(180deg, var(--accent), #c9a000);
+    .term-body::-webkit-scrollbar { width: 8px; }
+    .term-body::-webkit-scrollbar-thumb {
+      background: #2a3344;
       border-radius: 4px;
-      box-shadow: 0 3px 0 var(--primary);
     }
 
-    /* Stations */
-    .station {
-      position: absolute; bottom: 44px;
-      width: 90px; transform: translateX(-50%);
-      text-align: center; pointer-events: none; z-index: 3;
-    }
-    .station-marker {
-      width: 16px; height: 16px; margin: 0 auto 0.3rem;
-      border-radius: 50%; background: rgba(255,255,255,0.25);
-      border: 3px solid var(--primary-light);
-      transition: 0.3s;
-    }
-    body:not(.dark) .station-marker { background: rgba(0,31,63,0.2); }
-    .station.unlocked .station-marker,
-    .station.active .station-marker {
-      background: var(--accent); border-color: #fff;
-      box-shadow: 0 0 14px rgba(255,204,0,0.75);
-      transform: scale(1.2);
-    }
-    .station-label {
-      font-size: 0.68rem; font-weight: 600;
-      color: rgba(255,255,255,0.55); white-space: nowrap;
-    }
-    body:not(.dark) .station-label { color: var(--text-muted); }
-    .station.unlocked .station-label,
-    .station.active .station-label { color: var(--accent); }
-
-    /* Orbs */
-    .orb {
-      position: absolute;
-      width: 18px; height: 18px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #fff6c0, var(--accent) 55%, #c49000);
-      box-shadow: 0 0 10px rgba(255,204,0,0.7);
-      transform: translate(-50%, -50%);
-      z-index: 4;
-      animation: orb-float 1.6s ease-in-out infinite alternate;
-    }
-    .orb.collected { visibility: hidden; pointer-events: none; }
-    @keyframes orb-float {
-      from { transform: translate(-50%, -50%); }
-      to { transform: translate(-50%, calc(-50% - 7px)); }
+    .t-line { margin: 0 0 0.35rem; white-space: pre-wrap; word-break: break-word; }
+    .t-sys { color: var(--term-dim); }
+    .t-ok { color: var(--term-green); }
+    .t-info { color: var(--term-cyan); }
+    .t-warn { color: var(--term-yellow); }
+    .t-err { color: var(--term-red); }
+    .t-cmd { color: var(--term-purple); }
+    .t-flag {
+      color: var(--term-yellow);
+      font-weight: 600;
+      letter-spacing: 0.02em;
     }
 
-    /* Chests */
-    .chest {
-      position: absolute; bottom: 44px;
-      width: 36px; height: 30px;
-      transform: translateX(-50%);
-      z-index: 4;
-      cursor: pointer;
-      font-size: 1.6rem;
-      line-height: 1;
-      text-align: center;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
-      transition: transform 0.15s;
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      border-top: 1px solid var(--term-border);
+      background: #0a0d12;
     }
-    .chest:hover { transform: translateX(-50%) scale(1.1); }
-    .chest.opened { opacity: 0.55; filter: grayscale(0.4); }
-
-    /* Player */
-    .player {
-      position: absolute; bottom: 44px;
-      width: 48px; height: 64px;
-      transform: translateX(-50%);
-      z-index: 10;
-    }
-    .player-body {
-      width: 36px; height: 36px; margin: 0 auto;
-      border-radius: 50%;
-      background: linear-gradient(145deg, var(--accent), #e6a800);
-      border: 3px solid #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.15rem; line-height: 1;
-    }
-    .player-legs {
-      width: 24px; height: 12px; margin: 2px auto 0;
-      background: var(--primary); border-radius: 0 0 7px 7px; opacity: 0.95;
-    }
-    .player.walk .player-body { animation: bob 0.25s ease-in-out infinite alternate; }
-    .player.face-left .player-body { transform: scaleX(-1); }
-    .player.walk.face-left .player-body { animation: bobL 0.25s ease-in-out infinite alternate; }
-    .player.jump .player-body { animation: none; }
-    @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
-    @keyframes bobL { from { transform: scaleX(-1) translateY(0); } to { transform: scaleX(-1) translateY(-5px); } }
-
-    /* Particles */
-    .particle {
-      position: absolute; width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent); pointer-events: none; z-index: 20;
-      animation: pop 0.55s ease-out forwards;
-    }
-    @keyframes pop {
-      0% { opacity: 1; transform: translate(0,0) scale(1); }
-      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.2); }
-    }
-
-    /* Prompt */
-    .interact-prompt {
-      position: absolute;
-      bottom: 100px;
-      transform: translateX(-50%);
-      background: var(--primary);
-      color: var(--accent);
-      font-size: 0.72rem; font-weight: 600;
-      padding: 0.25rem 0.55rem;
-      border-radius: 6px;
+    .term-prompt {
+      color: var(--term-green);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.86rem;
       white-space: nowrap;
-      opacity: 0; pointer-events: none;
-      transition: opacity 0.2s;
-      z-index: 15;
     }
-    .interact-prompt.show { opacity: 1; }
+    #term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--term-text);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.86rem;
+    }
+    #term-input::placeholder { color: #4b5563; }
 
-    /* Panel */
-    .game-panel {
-      margin-top: 0.85rem;
-      min-height: 170px;
-      background: var(--card-bg);
+    .side-panel {
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--card-shadow);
-      padding: 1.15rem 1.25rem;
-      position: relative; overflow: hidden;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow);
     }
-    .game-panel::before {
-      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-      background: var(--accent);
+    .side-panel h2 {
+      font-size: 0.95rem;
+      margin-bottom: 0.65rem;
+      color: var(--text);
     }
-    .panel-placeholder {
-      color: var(--text-muted); font-size: 0.92rem;
-      text-align: center; padding: 1.5rem 0.5rem;
+    .progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
     }
-    .panel-content { display: none; animation: fadeIn 0.35s ease; }
-    .panel-content.visible { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    .prog-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0.4rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
     }
-    .panel-content h2 {
-      font-size: 1.15rem; color: var(--primary); margin-bottom: 0.25rem;
+    .prog-item.done {
+      color: var(--text);
+      border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+      background: color-mix(in srgb, var(--accent) 10%, var(--bg));
     }
-    body.dark .panel-content h2 { color: var(--accent); }
-    .panel-sub { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.6rem; }
-    .panel-content p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 0.5rem; }
-    .panel-content ul { padding-left: 1.1rem; margin-bottom: 0.4rem; }
-    .panel-content li { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.25rem; }
-    .panel-xp {
-      display: inline-block; margin-top: 0.4rem;
-      font-size: 0.78rem; font-weight: 600; color: var(--accent);
-      background: rgba(255,204,0,0.12); padding: 0.18rem 0.5rem; border-radius: 4px;
+    .prog-item .mark {
+      width: 1.1rem;
+      text-align: center;
+      font-weight: 700;
+    }
+    .prog-item.done .mark { color: var(--accent); }
+
+    .hint-box {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+      padding: 0.65rem 0.75rem;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+      border: 1px dashed color-mix(in srgb, var(--accent) 35%, var(--border));
+    }
+    .hint-box strong { color: var(--accent); display: block; margin-bottom: 0.25rem; }
+
+    .quick-cmds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+    .quick-cmds button {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 0.72rem;
+      padding: 0.3rem 0.5rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .quick-cmds button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    /* Badges strip */
-    .badge-strip {
-      display: flex; flex-wrap: wrap; gap: 0.4rem;
-      margin-top: 0.75rem; min-height: 36px;
+    .xp-mini {
+      margin-top: 0.85rem;
+      font-size: 0.78rem;
+      color: var(--muted);
     }
-    .mini-badge {
-      font-size: 0.72rem; font-weight: 600;
-      background: var(--bg-alt); border: 1px solid var(--border);
-      border-radius: 20px; padding: 0.2rem 0.55rem;
-      color: var(--text-muted);
+    .xp-mini-bar {
+      height: 6px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 0.3rem;
     }
-    .mini-badge.on {
-      background: rgba(255,204,0,0.15);
-      border-color: var(--accent); color: var(--primary);
-    }
-    body.dark .mini-badge.on { color: var(--accent); }
-
-    /* Controls */
-    .game-controls {
-      display: flex; justify-content: center; gap: 0.75rem;
-      margin-top: 0.75rem; flex-wrap: wrap;
-    }
-    .game-btn {
-      width: 58px; height: 58px; border-radius: 50%;
-      border: 2px solid var(--border); background: var(--card-bg);
-      color: var(--text); font-size: 1.25rem; font-weight: 700;
-      cursor: pointer; box-shadow: var(--card-shadow);
-      user-select: none; -webkit-user-select: none;
-      transition: transform 0.1s, background 0.15s;
-    }
-    .game-btn.wide { width: 72px; border-radius: 16px; font-size: 0.85rem; }
-    .game-btn:active { transform: scale(0.93); background: var(--bg-alt); }
-    @media (min-width: 900px) {
-      .game-controls .move-only { display: none; }
-    }
-
-    .game-progress {
-      display: flex; justify-content: center; gap: 0.35rem; margin-top: 0.65rem;
-    }
-    .game-progress span {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--border);
-      transition: 0.3s;
-    }
-    .game-progress span.done { background: var(--accent); transform: scale(1.25); }
-
-    /* Toast & modal */
-    .unlock-toast {
-      position: fixed; bottom: 1.4rem; left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--primary); color: var(--accent);
-      font-weight: 600; font-size: 0.88rem;
-      padding: 0.6rem 1.1rem; border-radius: 8px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-      opacity: 0; pointer-events: none; transition: 0.3s; z-index: 1500;
-    }
-    .unlock-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    .win-modal {
-      display: none; position: fixed; inset: 0;
-      background: rgba(0,0,0,0.75); z-index: 2000;
-      align-items: center; justify-content: center; padding: 1rem;
-    }
-    .win-modal.show { display: flex; }
-    .win-box {
-      background: var(--card-bg); color: var(--text);
-      border-radius: var(--radius); padding: 1.75rem;
-      max-width: 380px; width: 100%; text-align: center;
-      border: 2px solid var(--accent); box-shadow: 0 12px 40px rgba(0,0,0,0.4);
-    }
-    .win-box h2 { color: var(--accent); margin-bottom: 0.5rem; }
-    .win-box p { font-size: 0.92rem; color: var(--text-muted); margin-bottom: 1rem; }
-    .win-box button {
-      background: var(--accent); color: var(--primary);
-      border: none; font-weight: 700; padding: 0.6rem 1.2rem;
-      border-radius: 8px; cursor: pointer; font-size: 0.95rem;
+    .xp-mini-bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.35s ease;
     }
   </style>
 </head>
@@ -387,209 +246,64 @@
   </header>
 
   <main>
-    <div class="game-wrap">
-      <div class="game-hud">
-        <div class="hud-card hud-player">
-          <img src="assets/your-photo.png" alt="">
-          <div>
-            <h1>Arif — Resume Quest</h1>
-            <p>Collect orbs · open chests · unlock stations</p>
-          </div>
-        </div>
-        <div class="hud-card hud-xp">
-          <div class="hud-xp-label"><span>XP</span><span id="xp-text">0</span></div>
-          <div class="hud-xp-track"><div class="hud-xp-fill" id="xp-fill"></div></div>
-        </div>
-        <div class="hud-card hud-stats">
-          <div>Orbs <strong id="orb-count">0</strong></div>
-          <div>Chests <strong id="chest-count">0</strong></div>
-        </div>
-      </div>
+    <section class="page-banner">
+      <h1>Resume Terminal</h1>
+      <p>A gentle CTF — type simple commands to unlock real experience</p>
+    </section>
 
-      <p class="game-hint">
-        <kbd>A</kbd>/<kbd>D</kbd> or <kbd>←</kbd>/<kbd>→</kbd> move ·
-        <kbd>Space</kbd>/<kbd>W</kbd> jump ·
-        <kbd>E</kbd> open chest ·
-        reach markers to unlock facts
+    <div class="term-page">
+      <p class="term-intro">
+        This is <strong>not</strong> a hard challenge. Start with <strong>help</strong>.
+        Use the quick buttons if you don’t want to type. Every “flag” reveals a real part of the resume.
       </p>
 
-      <div class="game-stage" id="stage">
-        <div class="parallax" id="parallax"></div>
-        <div class="game-world" id="world">
-          <div class="game-ground"></div>
+      <div class="term-layout">
+        <div class="terminal" id="terminal">
+          <div class="term-titlebar">
+            <i class="term-dot r"></i>
+            <i class="term-dot y"></i>
+            <i class="term-dot g"></i>
+            <span>guest@arif-resume:~</span>
+          </div>
+          <div class="term-body" id="term-out" aria-live="polite"></div>
+          <form class="term-input-row" id="term-form" autocomplete="off">
+            <span class="term-prompt">guest@resume:~$</span>
+            <input id="term-input" type="text" spellcheck="false" placeholder="type a command… try help" aria-label="Terminal command">
+          </form>
+        </div>
 
-          <!-- Platforms (for jumping to orbs) -->
-          <div class="platform" style="left: 280px; bottom: 110px; width: 90px;"></div>
-          <div class="platform" style="left: 580px; bottom: 130px; width: 70px;"></div>
-          <div class="platform" style="left: 900px; bottom: 115px; width: 100px;"></div>
-          <div class="platform" style="left: 1250px; bottom: 140px; width: 80px;"></div>
-          <div class="platform" style="left: 1600px; bottom: 120px; width: 95px;"></div>
-          <div class="platform" style="left: 1950px; bottom: 135px; width: 75px;"></div>
-          <div class="platform" style="left: 2300px; bottom: 110px; width: 110px;"></div>
-
-          <!-- Stations -->
-          <div class="station" data-id="start" style="left: 140px;">
-            <div class="station-marker"></div>
-            <div class="station-label">Start</div>
-          </div>
-          <div class="station" data-id="python" style="left: 520px;">
-            <div class="station-marker"></div>
-            <div class="station-label">Python</div>
-          </div>
-          <div class="station" data-id="security" style="left: 980px;">
-            <div class="station-marker"></div>
-            <div class="station-label">Security</div>
-          </div>
-          <div class="station" data-id="hardware" style="left: 1480px;">
-            <div class="station-marker"></div>
-            <div class="station-label">Hardware</div>
-          </div>
-          <div class="station" data-id="teaching" style="left: 1980px;">
-            <div class="station-marker"></div>
-            <div class="station-label">Teaching</div>
-          </div>
-          <div class="station" data-id="contact" style="left: 2550px;">
-            <div class="station-marker"></div>
-            <div class="station-label">Contact</div>
+        <aside class="side-panel">
+          <h2>Unlock progress</h2>
+          <div class="progress-list" id="progress-list">
+            <div class="prog-item" data-key="whoami"><span class="mark">○</span> Identity</div>
+            <div class="prog-item" data-key="python"><span class="mark">○</span> Python</div>
+            <div class="prog-item" data-key="security"><span class="mark">○</span> Cybersecurity</div>
+            <div class="prog-item" data-key="hardware"><span class="mark">○</span> NFC &amp; Arduino</div>
+            <div class="prog-item" data-key="teaching"><span class="mark">○</span> Teaching</div>
+            <div class="prog-item" data-key="contact"><span class="mark">○</span> Contact</div>
           </div>
 
-          <!-- Chests -->
-          <div class="chest" data-chest="0" style="left: 350px;" title="Chest">🧰</div>
-          <div class="chest" data-chest="1" style="left: 750px;" title="Chest">🧰</div>
-          <div class="chest" data-chest="2" style="left: 1200px;" title="Chest">🧰</div>
-          <div class="chest" data-chest="3" style="left: 1750px;" title="Chest">🧰</div>
-          <div class="chest" data-chest="4" style="left: 2200px;" title="Chest">🧰</div>
-
-          <!-- Orbs: ground + elevated -->
-          <div class="orb" data-orb="0" style="left: 250px; bottom: 70px;"></div>
-          <div class="orb" data-orb="1" style="left: 325px; bottom: 145px;"></div>
-          <div class="orb" data-orb="2" style="left: 450px; bottom: 70px;"></div>
-          <div class="orb" data-orb="3" style="left: 615px; bottom: 165px;"></div>
-          <div class="orb" data-orb="4" style="left: 700px; bottom: 70px;"></div>
-          <div class="orb" data-orb="5" style="left: 850px; bottom: 70px;"></div>
-          <div class="orb" data-orb="6" style="left: 950px; bottom: 150px;"></div>
-          <div class="orb" data-orb="7" style="left: 1100px; bottom: 70px;"></div>
-          <div class="orb" data-orb="8" style="left: 1290px; bottom: 175px;"></div>
-          <div class="orb" data-orb="9" style="left: 1400px; bottom: 70px;"></div>
-          <div class="orb" data-orb="10" style="left: 1550px; bottom: 70px;"></div>
-          <div class="orb" data-orb="11" style="left: 1645px; bottom: 155px;"></div>
-          <div class="orb" data-orb="12" style="left: 1850px; bottom: 70px;"></div>
-          <div class="orb" data-orb="13" style="left: 1990px; bottom: 170px;"></div>
-          <div class="orb" data-orb="14" style="left: 2100px; bottom: 70px;"></div>
-          <div class="orb" data-orb="15" style="left: 2355px; bottom: 145px;"></div>
-          <div class="orb" data-orb="16" style="left: 2450px; bottom: 70px;"></div>
-          <div class="orb" data-orb="17" style="left: 2650px; bottom: 70px;"></div>
-
-          <div class="player" id="player" style="left: 140px;">
-            <div class="player-body">🧑‍💻</div>
-            <div class="player-legs"></div>
+          <div class="hint-box" id="hint-box">
+            <strong>Hint</strong>
+            Type <code>help</code> to see commands. Stuck? Type <code>hint</code>.
           </div>
 
-          <div class="interact-prompt" id="prompt">Press E · Open</div>
-        </div>
-      </div>
+          <div class="quick-cmds" id="quick-cmds">
+            <button type="button" data-cmd="help">help</button>
+            <button type="button" data-cmd="ls">ls</button>
+            <button type="button" data-cmd="whoami">whoami</button>
+            <button type="button" data-cmd="hint">hint</button>
+            <button type="button" data-cmd="clear">clear</button>
+          </div>
 
-      <div class="game-progress" id="progress">
-        <span data-for="start"></span>
-        <span data-for="python"></span>
-        <span data-for="security"></span>
-        <span data-for="hardware"></span>
-        <span data-for="teaching"></span>
-        <span data-for="contact"></span>
-      </div>
-
-      <div class="game-controls">
-        <button class="game-btn move-only" id="btn-left" aria-label="Left">◀</button>
-        <button class="game-btn" id="btn-jump" aria-label="Jump">⬆</button>
-        <button class="game-btn move-only" id="btn-right" aria-label="Right">▶</button>
-        <button class="game-btn wide" id="btn-act" aria-label="Interact">E · Open</button>
-      </div>
-
-      <div class="game-panel" id="panel">
-        <div class="panel-placeholder" id="panel-placeholder">
-          Move right to the first station · jump for floating orbs · open chests with E
-        </div>
-
-        <div class="panel-content" id="panel-start">
-          <h2>Welcome, explorer</h2>
-          <p class="panel-sub">Character intro</p>
-          <p>I’m Arif. A good guy who likes computers a lot. Wanna know more (probably not)? Then move me to the right to see more!</p>
-          <span class="panel-xp">+50 XP</span>
-        </div>
-
-        <div class="panel-content" id="panel-python">
-          <h2>🐍 Python Development</h2>
-          <p class="panel-sub">Tools &amp; Games</p>
-          <p>Studied Python since 12. Now I have strong skills and comprehensive knowledge from Harvard's <strong>CS50P</strong> course.</p>
-          <ul>
-            <li>Built useful tools and a few games using Python</li>
-            <li>Finished CS50P and submitted Lithani as final project</li>
-            <li>Care about modularization and clean code</li>
-          </ul>
-          <span class="panel-xp">+200 XP · Badge: Python Initiate</span>
-        </div>
-
-        <div class="panel-content" id="panel-security">
-          <h2>🔐 Cybersecurity</h2>
-          <p class="panel-sub">Outside the box thinking</p>
-          <p>Extensive knowledge about Cybersecurity concepts and how tools work. Finished Harvard's <strong>CS50 Cybersecurity</strong></p>
-          <ul>
-            <li>Self-studied CS50 Cybersecurity</li>
-            <li>Wrote tools for red team attacks</li>
-          </ul>
-          <span class="panel-xp">+200 XP · Badge: Security Scholar</span>
-        </div>
-
-        <div class="panel-content" id="panel-hardware">
-          <h2>📡 NFC &amp; Arduino</h2>
-          <p class="panel-sub">Hardware &amp; NFC</p>
-          <p>Familiar with <strong>NFC</strong> technology and other Arduino components.</p>
-          <ul>
-            <li>Deep practical NFC experience</li>
-            <li>Built many Arduino projects</li>
-          </ul>
-          <span class="panel-xp">+180 XP · Badge: Hardware Hacker</span>
-        </div>
-
-        <div class="panel-content" id="panel-teaching">
-          <h2>🎓 Paid Teaching</h2>
-          <p class="panel-sub">Physics &amp; Programming</p>
-          <p>Worked as a paid teacher for 20 students, teaching <strong>physics</strong> and <strong>programming principles</strong>.</p>
-          <ul>
-            <li>Paid teaching role, 20 students</li>
-            <li>Physics + Programming principles</li>
-          </ul>
-          <span class="panel-xp">+250 XP · Badge: Classroom Commander</span>
-        </div>
-
-        <div class="panel-content" id="panel-contact">
-          <h2>📡 Contact Terminal</h2>
-          <p><strong>Location:</strong> Baku, Azerbaijan</p>
-          <p><strong>GitHub:</strong> <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener">github.com/BroadSpectrumAntiBiotics</a></p>
-          <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener">linkedin.com/in/arif-aliyev-bsab</a></p>
-          <span class="panel-xp">+120 XP · Path complete</span>
-        </div>
-
-        <div class="badge-strip" id="badge-strip">
-          <span class="mini-badge" data-badge="python">🐍 Python</span>
-          <span class="mini-badge" data-badge="security">🛡️ Security</span>
-          <span class="mini-badge" data-badge="hardware">🔧 Hardware</span>
-          <span class="mini-badge" data-badge="teaching">👨‍🏫 Teaching</span>
-          <span class="mini-badge" data-badge="orbs">✨ Orb Hunter</span>
-          <span class="mini-badge" data-badge="chests">🧰 Chest Breaker</span>
-        </div>
+          <div class="xp-mini">
+            Secrets found: <span id="xp-label">0 / 6</span>
+            <div class="xp-mini-bar"><i id="xp-bar"></i></div>
+          </div>
+        </aside>
       </div>
     </div>
   </main>
-
-  <div class="unlock-toast" id="toast">+</div>
-  <div class="win-modal" id="win-modal">
-    <div class="win-box">
-      <h2>Quest Complete!</h2>
-      <p id="win-text">You explored the full path and unlocked Arif’s experience.</p>
-      <button type="button" id="win-close">Keep exploring</button>
-    </div>
-  </div>
 
   <footer>
     <div class="footer-accent" aria-hidden="true"></div>
@@ -602,13 +316,10 @@
         <span class="footer-page-tag"></span>
         <div class="social-links">
           <a href="https://github.com/BroadSpectrumAntiBiotics" target="_blank" rel="noopener" title="GitHub">
-            <img src="assets/github.png" alt="GitHub" class="social-icon">
+            <img src="assets/github.svg" alt="GitHub" class="social-icon">
           </a>
           <a href="https://linkedin.com/in/arif-aliyev-bsab" target="_blank" rel="noopener" title="LinkedIn">
-            <img src="assets/linkedin.png" alt="LinkedIn" class="social-icon">
-          </a>
-          <a href="https://github.com/BroadSpectrumAntiBiotics/Portfolio" target="_blank" rel="noopener" title="Repository to this website">
-            <img src="assets/image.png" alt="Repo" class="social-icon">
+            <img src="assets/linkedin.svg" alt="LinkedIn" class="social-icon">
           </a>
         </div>
       </div>
@@ -618,435 +329,375 @@
   <script src="script.js"></script>
   <script>
   (function () {
-    const stage = document.getElementById('stage');
-    const world = document.getElementById('world');
-    const player = document.getElementById('player');
-    const prompt = document.getElementById('prompt');
-    const toast = document.getElementById('toast');
-    const xpFill = document.getElementById('xp-fill');
-    const xpText = document.getElementById('xp-text');
-    const orbCountEl = document.getElementById('orb-count');
-    const chestCountEl = document.getElementById('chest-count');
-    const panelPlaceholder = document.getElementById('panel-placeholder');
-    const winModal = document.getElementById('win-modal');
+    const out = document.getElementById('term-out');
+    const form = document.getElementById('term-form');
+    const input = document.getElementById('term-input');
+    const hintBox = document.getElementById('hint-box');
+    const xpLabel = document.getElementById('xp-label');
+    const xpBar = document.getElementById('xp-bar');
 
-    const WORLD_W = 3200;
-    const GROUND_Y = 44;
-    const PLAYER_W = 48;
-    const SPEED = 4.5;
-    const GRAVITY = 0.55;
-    const JUMP_V = 11.5;
-    const STATION_RANGE = 52;
-    const CHEST_RANGE = 48;
-    const ORB_RANGE = 28;
+    const unlocked = new Set();
+    const history = [];
+    let histIdx = -1;
 
-    const stations = [
-      { id: 'start', x: 140, xp: 50, badge: null },
-      { id: 'python', x: 520, xp: 200, badge: 'python' },
-      { id: 'security', x: 980, xp: 200, badge: 'security' },
-      { id: 'hardware', x: 1480, xp: 180, badge: 'hardware' },
-      { id: 'teaching', x: 1980, xp: 250, badge: 'teaching' },
-      { id: 'contact', x: 2550, xp: 120, badge: null }
+    // Very easy “puzzles” — mostly guided file reads
+    const secrets = {
+      whoami: {
+        flag: 'FLAG{arif_explorer}',
+        title: 'Identity',
+        body: [
+          "I'm Arif. A good guy who likes computers a lot.",
+          'Wanna know more? Keep exploring the terminal.'
+        ]
+      },
+      python: {
+        flag: 'FLAG{cs50p_python}',
+        title: 'Python Development',
+        body: [
+          "Studied Python since 12. Strong skills and comprehensive knowledge from Harvard's CS50P course.",
+          'Built useful tools and a few games using Python.',
+          'Finished CS50P and submitted Lithani as final project.',
+          'Care about modularization and clean code.'
+        ]
+      },
+      security: {
+        flag: 'FLAG{cs50_cyber}',
+        title: 'Cybersecurity',
+        body: [
+          "Extensive knowledge about Cybersecurity concepts and how tools work. Finished Harvard's CS50 Cybersecurity.",
+          'Self-studied CS50 Cybersecurity.',
+          'Wrote tools for red team attacks.'
+        ]
+      },
+      hardware: {
+        flag: 'FLAG{nfc_arduino}',
+        title: 'NFC & Arduino',
+        body: [
+          'Familiar with NFC technology and other Arduino components.',
+          'Deep practical NFC experience.',
+          'Built many Arduino projects.'
+        ]
+      },
+      teaching: {
+        flag: 'FLAG{class_of_20}',
+        title: 'Paid Teaching',
+        body: [
+          'Worked as a paid teacher for 20 students, teaching physics and programming principles.',
+          'Paid teaching role, 20 students.',
+          'Physics + Programming principles.'
+        ]
+      },
+      contact: {
+        flag: 'FLAG{say_hello}',
+        title: 'Contact',
+        body: [
+          'Location: Baku, Azerbaijan',
+          'GitHub: github.com/BroadSpectrumAntiBiotics',
+          'LinkedIn: linkedin.com/in/arif-aliyev-bsab'
+        ]
+      }
+    };
+
+    const files = {
+      'readme.txt': 'Welcome to Arif\'s resume shell.\nType help. Then try: ls, cat readme.txt, whoami',
+      'skills/python.txt': 'Open with: cat skills/python.txt',
+      'skills/security.txt': 'Open with: cat skills/security.txt',
+      'skills/hardware.txt': 'Open with: cat skills/hardware.txt',
+      'quests/teaching.txt': 'Open with: cat quests/teaching.txt',
+      'contact.txt': 'Locked until you run: unlock contact\nHint: unlock contact',
+      'notes/base64.txt': 'Y3M1MHB5  (this is a red herring — you do not need to decode anything hard)'
+    };
+
+    const orderHint = [
+      'whoami',
+      'cat skills/python.txt',
+      'cat skills/security.txt',
+      'cat skills/hardware.txt',
+      'cat quests/teaching.txt',
+      'unlock contact'
     ];
-
-    const chestLoot = [
-      { xp: 40, msg: 'Chest: early notes from CS50P' },
-      { xp: 50, msg: 'Chest: NFC experiment log' },
-      { xp: 45, msg: 'Chest: Arduino sketch stash' },
-      { xp: 55, msg: 'Chest: lesson plan for class of 20' },
-      { xp: 60, msg: 'Chest: security checklist' }
-    ];
-
-    // Platform tops for landing (bottom + height)
-    const platforms = [
-      { left: 280, width: 90, top: 110 + 14 },
-      { left: 580, width: 70, top: 130 + 14 },
-      { left: 900, width: 100, top: 115 + 14 },
-      { left: 1250, width: 80, top: 140 + 14 },
-      { left: 1600, width: 95, top: 120 + 14 },
-      { left: 1950, width: 75, top: 135 + 14 },
-      { left: 2300, width: 110, top: 110 + 14 }
-    ];
-
-    let x = 140;
-    let y = GROUND_Y; // bottom offset
-    let vy = 0;
-    let onGround = true;
-    let keys = { left: false, right: false, jump: false };
-    let jumpLocked = false;
-    let unlocked = new Set();
-    let openedChests = new Set();
-    let collectedOrbs = new Set();
-    let currentStation = null;
-    let nearChest = null;
-    let totalXp = 0;
-    let toastTimer = null;
-    let won = false;
-
-    const maxStationXp = stations.reduce((s, st) => s + st.xp, 0);
-    const maxOrbXp = 18 * 15; // 18 orbs * 15
-    const maxChestXp = chestLoot.reduce((s, c) => s + c.xp, 0);
-    const maxXp = maxStationXp + maxOrbXp + maxChestXp;
 
     function save() {
       try {
-        localStorage.setItem('arif-resume-quest', JSON.stringify({
-          totalXp, unlocked: [...unlocked], openedChests: [...openedChests],
-          collectedOrbs: [...collectedOrbs], x, y
-        }));
+        localStorage.setItem('arif-term-resume', JSON.stringify([...unlocked]));
       } catch (e) {}
     }
-
     function load() {
       try {
-        const raw = localStorage.getItem('arif-resume-quest');
+        const raw = localStorage.getItem('arif-term-resume');
         if (!raw) return;
-        const d = JSON.parse(raw);
-        totalXp = d.totalXp || 0;
-        unlocked = new Set(d.unlocked || []);
-        openedChests = new Set((d.openedChests || []).map(Number));
-        collectedOrbs = new Set((d.collectedOrbs || []).map(Number));
-        if (typeof d.x === 'number') x = d.x;
-        unlocked.forEach(id => {
-          const el = document.querySelector('.station[data-id="' + id + '"]');
-          if (el) el.classList.add('unlocked');
-          const dot = document.querySelector('.game-progress span[data-for="' + id + '"]');
-          if (dot) dot.classList.add('done');
-          const st = stations.find(s => s.id === id);
-          if (st && st.badge) {
-            const b = document.querySelector('.mini-badge[data-badge="' + st.badge + '"]');
-            if (b) b.classList.add('on');
-          }
-        });
-        openedChests.forEach(i => {
-          const c = document.querySelector('.chest[data-chest="' + i + '"]');
-          if (c) { c.classList.add('opened'); c.textContent = '📭'; }
-        });
-        collectedOrbs.forEach(i => {
-          const o = document.querySelector('.orb[data-orb="' + i + '"]');
-          if (o) o.classList.add('collected');
-        });
-        if (collectedOrbs.size >= 18) {
-          const b = document.querySelector('.mini-badge[data-badge="orbs"]');
-          if (b) b.classList.add('on');
-        }
-        if (openedChests.size >= 5) {
-          const b = document.querySelector('.mini-badge[data-badge="chests"]');
-          if (b) b.classList.add('on');
-        }
+        JSON.parse(raw).forEach((k) => unlocked.add(k));
       } catch (e) {}
     }
 
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 1500);
+    function print(html, cls) {
+      const div = document.createElement('div');
+      div.className = 't-line' + (cls ? ' ' + cls : '');
+      div.innerHTML = html;
+      out.appendChild(div);
+      out.scrollTop = out.scrollHeight;
     }
 
-    function spawnParticles(px, py) {
-      for (let i = 0; i < 8; i++) {
-        const p = document.createElement('div');
-        p.className = 'particle';
-        const ang = (Math.PI * 2 * i) / 8;
-        const dist = 18 + Math.random() * 22;
-        p.style.left = px + 'px';
-        p.style.bottom = py + 'px';
-        p.style.setProperty('--dx', Math.cos(ang) * dist + 'px');
-        p.style.setProperty('--dy', -Math.sin(ang) * dist + 'px');
-        world.appendChild(p);
-        setTimeout(() => p.remove(), 560);
+    function printCmd(cmd) {
+      print('<span class="t-cmd">guest@resume:~$</span> ' + escapeHtml(cmd));
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function markProgress() {
+      document.querySelectorAll('.prog-item').forEach((el) => {
+        const key = el.dataset.key;
+        if (unlocked.has(key)) {
+          el.classList.add('done');
+          el.querySelector('.mark').textContent = '✓';
+        }
+      });
+      const n = unlocked.size;
+      xpLabel.textContent = n + ' / 6';
+      xpBar.style.width = ((n / 6) * 100) + '%';
+    }
+
+    function reveal(key) {
+      if (!secrets[key]) return;
+      const s = secrets[key];
+      const first = !unlocked.has(key);
+      unlocked.add(key);
+      if (first) {
+        print('★ Unlocked: <span class="t-flag">' + s.flag + '</span>', 't-ok');
+        print('<strong>' + s.title + '</strong>', 't-info');
+        s.body.forEach((line) => print('  ' + escapeHtml(line)));
+        save();
+        markProgress();
+        if (unlocked.size >= 6) {
+          print('', '');
+          print('═══════════════════════════════════', 't-ok');
+          print('All secrets found. Resume fully decrypted. Nice.', 't-ok');
+          print('═══════════════════════════════════', 't-ok');
+        }
+      } else {
+        print('Already unlocked: ' + s.flag, 't-sys');
+        s.body.forEach((line) => print('  ' + escapeHtml(line)));
       }
     }
 
-    function updateHud() {
-      const pct = Math.min(100, (totalXp / maxXp) * 100);
-      xpFill.style.width = pct + '%';
-      xpText.textContent = totalXp + ' / ' + maxXp;
-      orbCountEl.textContent = collectedOrbs.size + '/18';
-      chestCountEl.textContent = openedChests.size + '/5';
+    function setHint(text) {
+      hintBox.innerHTML = '<strong>Hint</strong>' + text;
     }
 
-    function addXp(n, label) {
-      totalXp += n;
-      updateHud();
-      showToast((label || 'XP') + ' · +' + n);
-      save();
+    function nextHint() {
+      const steps = [
+        { need: 'whoami', text: 'Run <code>whoami</code> to reveal identity.' },
+        { need: 'python', text: 'Try <code>ls skills</code> then <code>cat skills/python.txt</code>.' },
+        { need: 'security', text: 'Next: <code>cat skills/security.txt</code>.' },
+        { need: 'hardware', text: 'Next: <code>cat skills/hardware.txt</code>.' },
+        { need: 'teaching', text: 'Next: <code>cat quests/teaching.txt</code>.' },
+        { need: 'contact', text: 'Finish with <code>unlock contact</code>.' }
+      ];
+      for (const s of steps) {
+        if (!unlocked.has(s.need)) {
+          setHint(s.text);
+          return s.text;
+        }
+      }
+      setHint('You have everything. Type <code>banner</code> for a victory message.');
+      return 'All done.';
     }
 
-    function showPanel(id) {
-      document.querySelectorAll('.panel-content').forEach(p => p.classList.remove('visible'));
-      panelPlaceholder.style.display = 'none';
-      const panel = document.getElementById('panel-' + id);
-      if (panel) panel.classList.add('visible');
+    function cmdHelp() {
+      print('Available commands (keep it simple):', 't-info');
+      print('  help          show this list');
+      print('  clear         clear the screen');
+      print('  whoami        reveal identity');
+      print('  ls [path]     list files');
+      print('  cat &lt;file&gt;    read a file / unlock skill');
+      print('  unlock contact   open contact terminal');
+      print('  hint          gentle next step');
+      print('  progress      what you have unlocked');
+      print('  banner        splash text');
+      print('', '');
+      print('Tip: you can also click the quick buttons on the right.', 't-sys');
     }
 
-    function unlockStation(st) {
-      if (unlocked.has(st.id)) {
-        showPanel(st.id);
+    function cmdLs(arg) {
+      const a = (arg || '').trim().replace(/\/$/, '');
+      if (!a || a === '.' || a === '~') {
+        print('readme.txt', 't-ok');
+        print('skills/', 't-info');
+        print('quests/', 't-info');
+        print('contact.txt', 't-warn');
+        print('notes/', 't-sys');
         return;
       }
-      unlocked.add(st.id);
-      addXp(st.xp, 'Station');
-      const el = document.querySelector('.station[data-id="' + st.id + '"]');
-      if (el) el.classList.add('unlocked');
-      const dot = document.querySelector('.game-progress span[data-for="' + st.id + '"]');
-      if (dot) dot.classList.add('done');
-      if (st.badge) {
-        const b = document.querySelector('.mini-badge[data-badge="' + st.badge + '"]');
-        if (b) b.classList.add('on');
+      if (a === 'skills') {
+        print('python.txt', 't-ok');
+        print('security.txt', 't-ok');
+        print('hardware.txt', 't-ok');
+        return;
       }
-      showPanel(st.id);
-      spawnParticles(st.x, 80);
-      checkWin();
-      save();
+      if (a === 'quests') {
+        print('teaching.txt', 't-ok');
+        return;
+      }
+      if (a === 'notes') {
+        print('base64.txt', 't-sys');
+        print('(optional / ignore — not required)', 't-sys');
+        return;
+      }
+      print('ls: cannot access \'' + escapeHtml(a) + '\': no such file', 't-err');
     }
 
-    function checkWin() {
-      if (won) return;
-      if (unlocked.size >= stations.length) {
-        won = true;
-        document.getElementById('win-text').textContent =
-          'All stations unlocked! XP: ' + totalXp + ' · Orbs: ' + collectedOrbs.size + '/18 · Chests: ' + openedChests.size + '/5';
-        winModal.classList.add('show');
+    function cmdCat(arg) {
+      const f = (arg || '').trim();
+      if (!f) {
+        print('usage: cat &lt;file&gt;', 't-err');
+        return;
       }
-    }
-
-    function setCamera() {
-      const stageW = stage.clientWidth;
-      let offset = x - stageW * 0.4;
-      offset = Math.max(0, Math.min(offset, WORLD_W - stageW));
-      world.style.transform = 'translateX(' + (-offset) + 'px)';
-      player.style.left = x + 'px';
-      player.style.bottom = y + 'px';
-      document.getElementById('parallax').style.transform = 'translateX(' + (-offset * 0.15) + 'px)';
-    }
-
-    function feetY() { return y; }
-    function headY() { return y + 64; }
-
-    function resolvePlatforms() {
-      // Only land when falling
-      if (vy < 0) return;
-      const feet = y;
-      const prevFeet = y - vy;
-      for (const pl of platforms) {
-        const plTop = pl.top;
-        const withinX = x > pl.left - 10 && x < pl.left + pl.width + 10;
-        if (withinX && prevFeet >= plTop - 2 && feet <= plTop + 8) {
-          y = plTop;
-          vy = 0;
-          onGround = true;
-          return;
-        }
-      }
-    }
-
-    function tryJump() {
-      if (onGround && !jumpLocked) {
-        vy = JUMP_V;
-        onGround = false;
-        jumpLocked = true;
-        player.classList.add('jump');
-      }
-    }
-
-    function openNearbyChest() {
-      if (nearChest === null) return;
-      if (openedChests.has(nearChest)) return;
-      openedChests.add(nearChest);
-      const el = document.querySelector('.chest[data-chest="' + nearChest + '"]');
-      if (el) { el.classList.add('opened'); el.textContent = '📭'; }
-      const loot = chestLoot[nearChest];
-      addXp(loot.xp, loot.msg);
-      spawnParticles(parseFloat(el.style.left), 70);
-      if (openedChests.size >= 5) {
-        const b = document.querySelector('.mini-badge[data-badge="chests"]');
-        if (b) b.classList.add('on');
-        showToast('Badge: Chest Breaker');
-      }
-      save();
-    }
-
-    function tick() {
-      // Horizontal
-      let moving = false;
-      if (keys.left) {
-        x = Math.max(60, x - SPEED);
-        player.classList.add('face-left');
-        moving = true;
-      }
-      if (keys.right) {
-        x = Math.min(WORLD_W - 80, x + SPEED);
-        player.classList.remove('face-left');
-        moving = true;
-      }
-      if (keys.jump) tryJump();
-
-      // Gravity
-      vy += GRAVITY;
-      y -= vy; // bottom-based: increasing y is up visually... wait, CSS bottom increases upward
-      // We use CSS bottom, so +y is higher. Jump should increase y.
-      // Fix: store y as bottom value; jump increases y; gravity decreases y.
-
-      // Recalculate properly: y is CSS bottom
-      // On jump: vy positive upward
-      // Actually I set JUMP_V negative thinking of canvas coords. Fix in loop:
-
-      // Re-do physics with y = bottom pixel from ground
-      // Let's correct:
-      // I'll treat vy as upward velocity (positive = up)
-
-      player.classList.toggle('walk', moving && onGround);
-      if (onGround) player.classList.remove('jump');
-
-      // --- Corrected physics block ---
-      // (overwrite the messy part by computing cleanly each frame from keys)
-
-      requestAnimationFrame(tick);
-    }
-
-    // Cleaner game loop
-    function loop() {
-      // Move X
-      let moving = false;
-      if (keys.left) { x = Math.max(60, x - SPEED); player.classList.add('face-left'); moving = true; }
-      if (keys.right) { x = Math.min(WORLD_W - 80, x + SPEED); player.classList.remove('face-left'); moving = true; }
-      if (keys.jump) tryJump();
-
-      // Vertical: y is CSS bottom (higher = up). vy positive = upward.
-      if (!onGround || vy > 0) {
-        vy -= GRAVITY; // gravity pulls down
-        y += vy;
-      }
-
-      // Ground collision
-      if (y <= GROUND_Y) {
-        y = GROUND_Y;
-        vy = 0;
-        onGround = true;
-        jumpLocked = false;
-        player.classList.remove('jump');
-      } else {
-        onGround = false;
-      }
-
-      // Platform landing (only when falling)
-      if (vy <= 0) {
-        for (const pl of platforms) {
-          const plTop = pl.top; // bottom CSS value of platform top surface
-          const withinX = x >= pl.left - 8 && x <= pl.left + pl.width + 8;
-          if (withinX && y <= plTop + 6 && y >= plTop - 12) {
-            y = plTop;
-            vy = 0;
-            onGround = true;
-            jumpLocked = false;
-            player.classList.remove('jump');
-            break;
+      const map = {
+        'readme.txt': () => {
+          print(files['readme.txt'], 't-sys');
+        },
+        'skills/python.txt': () => reveal('python'),
+        'python.txt': () => reveal('python'),
+        'skills/security.txt': () => reveal('security'),
+        'security.txt': () => reveal('security'),
+        'skills/hardware.txt': () => reveal('hardware'),
+        'hardware.txt': () => reveal('hardware'),
+        'quests/teaching.txt': () => reveal('teaching'),
+        'teaching.txt': () => reveal('teaching'),
+        'contact.txt': () => {
+          if (unlocked.has('contact')) {
+            reveal('contact');
+          } else {
+            print(files['contact.txt'], 't-warn');
           }
-        }
+        },
+        'notes/base64.txt': () => print(files['notes/base64.txt'], 't-sys')
+      };
+      const fn = map[f] || map[f.replace(/^\.\//, '')];
+      if (!fn) {
+        print('cat: ' + escapeHtml(f) + ': No such file', 't-err');
+        print('Try: ls   or   ls skills', 't-sys');
+        return;
       }
+      fn();
+    }
 
-      player.classList.toggle('walk', moving && onGround);
+    function run(raw) {
+      const line = raw.trim();
+      if (!line) return;
+      printCmd(line);
+      history.push(line);
+      histIdx = history.length;
 
-      // Stations
-      let near = null;
-      for (const st of stations) {
-        if (Math.abs(x - st.x) <= STATION_RANGE && y <= GROUND_Y + 30) {
-          near = st; break;
-        }
-      }
-      document.querySelectorAll('.station').forEach(s => s.classList.remove('active'));
-      if (near) {
-        const el = document.querySelector('.station[data-id="' + near.id + '"]');
-        if (el) el.classList.add('active');
-        if (currentStation !== near.id) {
-          currentStation = near.id;
-          unlockStation(near);
-        }
-      } else currentStation = null;
+      const parts = line.split(/\s+/);
+      const cmd = parts[0].toLowerCase();
+      const arg = parts.slice(1).join(' ');
 
-      // Chests
-      nearChest = null;
-      document.querySelectorAll('.chest').forEach(c => {
-        const cx = parseFloat(c.style.left);
-        const i = Number(c.dataset.chest);
-        if (Math.abs(x - cx) <= CHEST_RANGE && y <= GROUND_Y + 25 && !openedChests.has(i)) {
-          nearChest = i;
-        }
-      });
-      if (nearChest !== null) {
-        prompt.style.left = document.querySelector('.chest[data-chest="' + nearChest + '"]').style.left;
-        prompt.classList.add('show');
-      } else prompt.classList.remove('show');
-
-      // Orbs
-      document.querySelectorAll('.orb:not(.collected)').forEach(o => {
-        const ox = parseFloat(o.style.left);
-        const ob = parseFloat(o.style.bottom);
-        const dx = x - ox;
-        const dy = (y + 28) - ob;
-        if (Math.hypot(dx, dy) < ORB_RANGE) {
-          const id = Number(o.dataset.orb);
-          collectedOrbs.add(id);
-          o.classList.add('collected');
-          addXp(15, 'Orb');
-          spawnParticles(ox, ob);
-          if (collectedOrbs.size >= 18) {
-            const b = document.querySelector('.mini-badge[data-badge="orbs"]');
-            if (b) b.classList.add('on');
-            showToast('Badge: Orb Hunter');
+      switch (cmd) {
+        case 'help':
+        case '?':
+          cmdHelp();
+          break;
+        case 'clear':
+        case 'cls':
+          out.innerHTML = '';
+          break;
+        case 'whoami':
+          reveal('whoami');
+          break;
+        case 'ls':
+        case 'dir':
+          cmdLs(arg);
+          break;
+        case 'cat':
+        case 'type':
+        case 'open':
+          cmdCat(arg);
+          break;
+        case 'unlock':
+          if (arg.trim().toLowerCase() === 'contact') {
+            reveal('contact');
+          } else {
+            print('Try: unlock contact', 't-warn');
           }
-          save();
-        }
-      });
-
-      setCamera();
-      requestAnimationFrame(loop);
+          break;
+        case 'hint':
+          print(nextHint().replace(/<\/?code>/g, '`'), 't-warn');
+          nextHint();
+          break;
+        case 'progress':
+          print('Unlocked: ' + (unlocked.size ? [...unlocked].join(', ') : '(nothing yet)'), 't-info');
+          break;
+        case 'banner':
+          print('  ___        _  __   ____                          ', 't-info');
+          print(' / _ | ____ (_)/ /  / __/__ ________ ___ ___  ___  ', 't-info');
+          print('/ __ |/ __// // /  / _/ (_-&lt;/ __/ -_) -_) _ \\/ -_) ', 't-info');
+          print('/_/ |_/_/ /_//_/  /___/___/\\__/\\__/\\__/_//_/\\__/  ', 't-info');
+          print('Interactive resume · type help', 't-sys');
+          break;
+        case 'sudo':
+          print('Nice try. No root needed here — this CTF is friendly.', 't-warn');
+          break;
+        case 'cd':
+          print('Directories are virtual. Use ls / cat instead.', 't-sys');
+          break;
+        default:
+          print('Command not found: ' + escapeHtml(cmd), 't-err');
+          print('Type help — or click a quick button.', 't-sys');
+      }
     }
 
-    // Input
-    window.addEventListener('keydown', e => {
-      if (['ArrowLeft','a','A'].includes(e.key)) { keys.left = true; e.preventDefault(); }
-      if (['ArrowRight','d','D'].includes(e.key)) { keys.right = true; e.preventDefault(); }
-      if ([' ','ArrowUp','w','W'].includes(e.key)) { keys.jump = true; e.preventDefault(); }
-      if (e.key === 'e' || e.key === 'E') { openNearbyChest(); e.preventDefault(); }
-    });
-    window.addEventListener('keyup', e => {
-      if (['ArrowLeft','a','A'].includes(e.key)) keys.left = false;
-      if (['ArrowRight','d','D'].includes(e.key)) keys.right = false;
-      if ([' ','ArrowUp','w','W'].includes(e.key)) { keys.jump = false; jumpLocked = false; }
-    });
-
-    function bindHold(btn, key) {
-      const down = e => { e.preventDefault(); keys[key] = true; if (key === 'jump') tryJump(); };
-      const up = e => { e.preventDefault(); keys[key] = false; if (key === 'jump') jumpLocked = false; };
-      ['mousedown','touchstart'].forEach(ev => btn.addEventListener(ev, down, { passive: false }));
-      ['mouseup','mouseleave','touchend','touchcancel'].forEach(ev => btn.addEventListener(ev, up));
-    }
-    bindHold(document.getElementById('btn-left'), 'left');
-    bindHold(document.getElementById('btn-right'), 'right');
-    bindHold(document.getElementById('btn-jump'), 'jump');
-    document.getElementById('btn-act').addEventListener('click', openNearbyChest);
-
-    document.querySelectorAll('.chest').forEach(c => {
-      c.addEventListener('click', () => {
-        const i = Number(c.dataset.chest);
-        if (Math.abs(x - parseFloat(c.style.left)) <= CHEST_RANGE * 1.5) {
-          nearChest = i; openNearbyChest();
-        }
-      });
-    });
-
-    document.getElementById('win-close').addEventListener('click', () => winModal.classList.remove('show'));
-
+    // boot
     load();
-    updateHud();
-    setCamera();
-    // If already on start, show it
-    const startSt = stations[0];
-    if (Math.abs(x - startSt.x) <= STATION_RANGE) unlockStation(startSt);
-    requestAnimationFrame(loop);
+    markProgress();
+    print('Arif Resume Shell v1.0 — easy mode', 't-info');
+    print('Type help to begin. No password. No trick questions.', 't-sys');
+    print('', '');
+    nextHint();
+    if (unlocked.size) {
+      print('Progress restored: ' + unlocked.size + '/6 secrets.', 't-ok');
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = input.value;
+      input.value = '';
+      run(v);
+    });
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (history.length && histIdx > 0) {
+          histIdx--;
+          input.value = history[histIdx];
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (histIdx < history.length - 1) {
+          histIdx++;
+          input.value = history[histIdx];
+        } else {
+          histIdx = history.length;
+          input.value = '';
+        }
+      }
+    });
+
+    document.getElementById('quick-cmds').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-cmd]');
+      if (!btn) return;
+      run(btn.dataset.cmd);
+      input.focus();
+    });
+
+    // Focus terminal on load
+    setTimeout(() => input.focus(), 200);
   })();
   </script>
 </body>
