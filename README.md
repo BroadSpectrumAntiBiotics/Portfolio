@@ -33,7 +33,7 @@ Content on the site is the author’s own. AI was used only for design and layou
 | `gallery.html` | Photo/screenshot grid with lightbox |
 | `timeline.html` | Life timeline from age 6 to present |
 | `now.html` | Current learning, building, reading, listening |
-| `resume.html` | Interactive RPG-style resume |
+| `resume.html` | Interactive RPG-style terminal resume |
 | `blog.html` | Short posts / notes |
 
 ---
